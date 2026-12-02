@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Home.css';
-import { FaLinkedin, FaGithub, FaTwitter, FaEnvelope, FaPhone, FaDownload } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaTwitter, FaEnvelope, FaPhone, FaDownload, FaWhatsapp, FaClock } from 'react-icons/fa';
 
 function Home() {
   const [formData, setFormData] = useState({
@@ -110,6 +110,65 @@ function Home() {
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const revealSelectors = [
+      '.about-image',
+      '.about-content',
+      '.stat-item',
+      '.highlight-item',
+      '.skills > h2',
+      '.skills .section-subtitle',
+      '.skill-category',
+      '.projects > h2',
+      '.projects .section-subtitle',
+      '.project-slider',
+      '.education > h2',
+      '.education .section-subtitle',
+      '.education-item',
+      '.certificates > h2',
+      '.certificates .section-subtitle',
+      '.certificate-card',
+      '.contact-left',
+      '.contact-right',
+      '.info-card'
+    ];
+
+    const elements = Array.from(document.querySelectorAll(revealSelectors.join(', ')));
+    if (!elements.length) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      elements.forEach((el) => el.classList.add('reveal-item', 'is-revealed'));
+      return;
+    }
+
+    const parentChildIndex = new WeakMap();
+    elements.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = parent ? (parentChildIndex.get(parent) ?? 0) : 0;
+      if (parent) parentChildIndex.set(parent, idx + 1);
+
+      el.classList.add('reveal-item');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx * 90, 450)}ms`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="home">
@@ -460,7 +519,7 @@ function Home() {
               <p className="institution">📍 Annamacharya Institute of Technology & Sciences, Tirupathi</p>
               <div className="edu-details">
                 <span className="percentage">CGPA: 9.34/10</span>
-                <span className="year">2019 - 2023</span>
+                <span className="year">2022 - 2026</span>
               </div>
               <p className="edu-desc">Specialized in Electronics and Communication with focus on embedded systems and signal processing.</p>
             </div>
@@ -472,7 +531,7 @@ function Home() {
               <p className="institution">📍 Sri Chaitanya Junior College, Vijayawada</p>
               <div className="edu-details">
                 <span className="percentage">Percentage: 96.2%</span>
-                <span className="year">2017 - 2019</span>
+                <span className="year">2020 - 2022</span>
               </div>
               <p className="edu-desc">Completed intermediate education with MPC stream, building strong foundation in Mathematics, Physics, and Chemistry.</p>
             </div>
@@ -484,7 +543,7 @@ function Home() {
               <p className="institution">📍 Sri Chaitanya School, Kandukur</p>
               <div className="edu-details">
                 <span className="percentage">Percentage: 97.1%</span>
-                <span className="year">2016 - 2017</span>
+                <span className="year">2019 - 2020</span>
               </div>
               <p className="edu-desc">Achieved outstanding results in board examinations with consistent academic performance.</p>
             </div>
@@ -537,6 +596,14 @@ function Home() {
 
       {/* Contact Section */}
       <section className="contact" id="contact">
+        <div className="contact-bg-layer" aria-hidden="true">
+          <div className="contact-bg-grid" />
+          <div className="contact-orb contact-orb-1" />
+          <div className="contact-orb contact-orb-2" />
+          <div className="contact-orb contact-orb-3" />
+          <div className="contact-ring contact-ring-1" />
+          <div className="contact-ring contact-ring-2" />
+        </div>
         <div className="contact-wrapper">
           <div className="contact-left">
             <div className="contact-badge">Get In Touch</div>
@@ -545,27 +612,38 @@ function Home() {
             
             <div className="contact-info-grid">
               <div className="info-card">
-                <h3>📧 Email</h3>
-                <p className="info-value">kancharlahemanth89@gmail.com</p>
-                <a href="mailto:kancharlahemanth89@gmail.com" className="info-link">Send Email →</a>
+                <div className="info-card-top">
+                  <h3><FaEnvelope /> Email</h3>
+                  <p className="info-value info-email">kancharlahemanth89@gmail.com</p>
+                </div>
+                <a href="mailto:kancharlahemanth89@gmail.com" className="info-cta info-cta-outline">Send Email →</a>
               </div>
               
               <div className="info-card">
-                <h3>📞 Phone</h3>
-                <p className="info-value">+91 8179860935</p>
+                <div className="info-card-top">
+                  <h3><FaPhone /> Phone</h3>
+                  <p className="info-value">+91 8179860935</p>
+                </div>
                 <a href="tel:+918179860935" className="info-cta">Call Now</a>
               </div>
-            </div>
 
-            <div className="contact-info-grid">
               <div className="info-card whatsapp">
-                <h3>💬 WhatsApp</h3>
-                <p className="info-value">+91 8179860935</p>
+                <div className="info-card-top">
+                  <h3><FaWhatsapp /> WhatsApp</h3>
+                  <p className="info-value">+91 8179860935</p>
+                </div>
                 <a href="https://wa.me/918179860935" target="_blank" rel="noopener noreferrer" className="info-cta-whatsapp">Start Chat</a>
               </div>
               
-              <div className="info-card">
-                <p className="working-hours">🕐 Available: Mon - Sat<br/>09:00 AM — 06:00 PM</p>
+              <div className="info-card availability">
+                <div className="info-card-top">
+                  <h3><FaClock /> Availability</h3>
+                  <p className="working-hours">Mon – Sat<br/><span>09:00 AM — 06:00 PM</span></p>
+                </div>
+                <span className="availability-status">
+                  <span className="status-dot" aria-hidden="true" />
+                  Available for projects
+                </span>
               </div>
             </div>
           </div>
@@ -576,23 +654,23 @@ function Home() {
             
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Your Name</label>
-                <input type="text" placeholder="e.g. John Doe" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required />
+                <label htmlFor="inquiry-name">Your Name</label>
+                <input id="inquiry-name" type="text" autoComplete="name" placeholder="e.g. John Doe" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required />
               </div>
 
               <div className="form-group">
-                <label>Contact Number</label>
-                <input type="tel" placeholder="+91 98765 43210" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} required />
+                <label htmlFor="inquiry-phone">Contact Number</label>
+                <input id="inquiry-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} required />
               </div>
 
               <div className="form-group">
-                <label>Email Address</label>
-                <input type="email" placeholder="your@email.com" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} required />
+                <label htmlFor="inquiry-email">Email Address</label>
+                <input id="inquiry-email" type="email" inputMode="email" autoComplete="email" placeholder="your@email.com" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} required />
               </div>
 
               <div className="form-group">
-                <label>Service Required</label>
-                <select value={formData.service} onChange={(e) => setFormData({...formData, service: e.target.value})}>
+                <label htmlFor="inquiry-service">Service Required</label>
+                <select id="inquiry-service" value={formData.service} onChange={(e) => setFormData({...formData, service: e.target.value})}>
                   <option>Web Development</option>
                   <option>Full Stack Development</option>
                   <option>Frontend Development</option>
@@ -602,8 +680,8 @@ function Home() {
               </div>
 
               <div className="form-group">
-                <label>Project Details</label>
-                <textarea placeholder="Describe your project requirements..." value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} rows="4" required></textarea>
+                <label htmlFor="inquiry-message">Project Details</label>
+                <textarea id="inquiry-message" placeholder="Describe your project requirements..." value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} rows="4" required></textarea>
               </div>
 
               <button type="submit" className="submit-btn">Send Inquiry</button>

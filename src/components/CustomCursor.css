@@ -1,0 +1,134 @@
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.custom-cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
+}
+
+.custom-cursor-dot.is-visible,
+.custom-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+/* Inner precision gold dot */
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff4b8, #ffd700 65%, #c99a00);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.35);
+  transition:
+    opacity 0.25s ease,
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-radius 0.2s ease;
+}
+
+/* Outer smooth trailing ring */
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 215, 0, 0.75);
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 0, 0.06) 0%,
+    rgba(255, 215, 0, 0) 70%
+  );
+  box-shadow:
+    0 0 18px rgba(255, 215, 0, 0.18),
+    inset 0 0 10px rgba(255, 215, 0, 0.08);
+  backdrop-filter: blur(1px);
+  transition:
+    opacity 0.25s ease,
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Hovering links, buttons, and cards */
+.custom-cursor-ring.is-hovering {
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  margin-top: -27px;
+  border-color: rgba(255, 215, 0, 0.95);
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 0, 0.18) 0%,
+    rgba(255, 215, 0, 0.04) 70%
+  );
+  box-shadow:
+    0 0 26px rgba(255, 215, 0, 0.35),
+    inset 0 0 14px rgba(255, 215, 0, 0.14);
+}
+
+.custom-cursor-dot.is-hovering {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+}
+
+/* Click / press micro-interaction */
+.custom-cursor-ring.is-pressed {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.22);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.55);
+}
+
+.custom-cursor-dot.is-pressed {
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+}
+
+/* Form inputs: subtle vertical text-beam */
+.custom-cursor-dot.is-input {
+  width: 2px;
+  height: 20px;
+  margin-left: -1px;
+  margin-top: -10px;
+  border-radius: 2px;
+  background: #ffd700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.75);
+}
+
+.custom-cursor-ring.is-input {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  opacity: 0.25;
+  border-color: rgba(255, 215, 0, 0.45);
+}
